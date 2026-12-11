@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Map Analyzer",
+    "slug": "map-analyzer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": { "backgroundColor": "#070d16" },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mapanalyzer.app",
+      "infoPlist": { "NSAppTransportSecurity": { "NSAllowsArbitraryLoads": true } }
+    },
+    "android": {
+      "package": "com.mapanalyzer.app",
+      "adaptiveIcon": { "backgroundColor": "#070d16" },
+      "permissions": ["INTERNET", "READ_EXTERNAL_STORAGE"]
+    },
+    "plugins": ["expo-document-picker"],
+    "extra": {
+      "apiUrl": "http://10.0.2.2:8000",
+      "note": "Set EXTRA_PUBLIC_API_URL or edit app.json extra.apiUrl for a real device / production server."
+    }
+  }
+}

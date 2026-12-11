@@ -1,0 +1,42 @@
+services:
+  backend:
+    build: ./backend
+    container_name: map-analyzer-api
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-this-secret-in-production}
+      DATABASE_URL: sqlite:////data/mapanalyzer.db
+      STORAGE_DIR: /data/storage
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      MAX_UPLOAD_MB: 512
+      OSM_ENABLED: "true"
+      # ML_SEGMENTATION_URL: http://segmentation:9000/segment
+      # ML_SEGMENTATION_TOKEN: ""
+    volumes:
+      - map_data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: map-analyzer-web
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # Optional PostgreSQL. Set DATABASE_URL=postgresql+psycopg://maps:maps@db:5432/maps
+  # and install the psycopg driver in backend/requirements.txt before enabling.
+  # db:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: maps
+  #     POSTGRES_PASSWORD: maps
+  #     POSTGRES_DB: maps
+  #   volumes:
+  #     - pg_data:/var/lib/postgresql/data
+
+volumes:
+  map_data:
+  # pg_data:

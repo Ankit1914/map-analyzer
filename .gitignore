@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+backend/mapanalyzer.db
+backend/mapanalyzer.db-journal
+backend/storage/
+frontend/.vite/
+mobile/.expo/
+*.log
+.DS_Store
+sample_output/
+*.tsbuildinfo
